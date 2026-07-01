@@ -1,0 +1,134 @@
+html, body { overflow-x: hidden; max-width: 100%; }
+html { scroll-behavior: smooth; }
+* { -webkit-tap-highlight-color: transparent; }
+img, video { display: block; }
+.ft-banner{
+  position:relative;      /* ← ye zaroori hai warna globe corner mein nahi baithega */
+  overflow:hidden;
+  /* ...baaki tumhare banner ke rules... */
+}
+  /* ===== CONTACT / LEAD HUB — GLASS ON IMAGE (perf-safe) ===== */
+  .contact{
+    position:relative; padding:clamp(3.5rem,8vw,6.5rem) 0; color:var(--paper); overflow:hidden;
+    isolation:isolate;
+  }
+  /* background image layer — responsive + smooth (no animation) */
+  .contact::before{
+    content:""; position:absolute; inset:0; z-index:0;
+    background-image:
+      linear-gradient(rgba(5,5,5,.72), rgba(5,5,5,.82)),                 /* dark overlay taa-ke text saaf */
+      url("download.webp");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    transform:translateZ(0);             /* GPU layer → smooth */
+  }
+  @media (max-width:640px){
+    .contact::before{
+      /* mobile pe halka chhota / lighter image taa-ke fast load + responsive */
+      background-image:
+        linear-gradient(rgba(5,5,5,.75), rgba(5,5,5,.86)),
+        url("download.webp");
+    }
+  }
+  .contact .container{ position:relative; z-index:1; }
+
+  .contact-head{ max-width:46rem; margin:0 auto 2.8rem; text-align:center; }
+  .contact-head .sec-title{
+    margin-top:.6rem;
+    background:linear-gradient(180deg,#ffffff 0%, #d3d3d9 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .contact-head p{ color:#cfcfd6; font-size:1.08rem; line-height:1.62; margin:.9rem auto 0; max-width:36rem; }
+
+  /* THE GLASS CARD (whole panel is glass) */
+  .contact-card{
+    position:relative; isolation:isolate;
+    border:1px solid rgba(255,255,255,.16); border-radius:24px; overflow:hidden;
+    display:grid; grid-template-columns:1fr;
+    background:rgba(255,255,255,.07);
+    -webkit-backdrop-filter:blur(20px) saturate(140%);
+    backdrop-filter:blur(20px) saturate(140%);
+    box-shadow:0 40px 90px -40px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.12);
+    transform:translateZ(0);
+    contain:paint;                       /* blur is box tak — scroll smooth */
+  }
+  .contact-card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:1px; z-index:2;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  }
+  @media(min-width:900px){ .contact-card{ grid-template-columns:1.15fr .85fr; } }
+  @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+    .contact-card{ background:rgba(16,16,20,.92); }   /* fallback */
+  }
+
+  /* form side */
+  .contact-form{ padding:clamp(1.7rem,4vw,3rem); }
+  .field{ margin-bottom:1.1rem; }
+  .field label{
+    display:block; font-family:'JetBrains Mono',monospace; font-size:.76rem;
+    letter-spacing:.12em; text-transform:uppercase; color:#b9b9c2; margin-bottom:.45rem;
+    transition:color .25s ease;
+  }
+  .field:focus-within label{ color:var(--volt); }
+  .field input,.field select,.field textarea{
+    width:100%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:var(--paper);
+    border-radius:12px; padding:.82rem 1rem; font-size:1rem; font-family:inherit;
+    outline:none; transition:border-color .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .field input::placeholder,.field textarea::placeholder{ color:#9a9aa3; }
+  .field select{ appearance:none; cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9b9c2' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right .95rem center; background-size:16px; padding-right:2.5rem;
+  }
+  .field select option{ background:#121214; color:var(--paper); }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    border-color:var(--volt); background:rgba(255,255,255,.12); box-shadow:0 0 0 3px rgba(197,255,74,.16);
+  }
+  .field textarea{ resize:vertical; min-height:116px; }
+  .field-row{ display:grid; gap:1.1rem; grid-template-columns:1fr 1fr; }
+  @media(max-width:560px){ .field-row{ grid-template-columns:1fr; } }
+
+  .submit-btn{
+    position:relative; overflow:hidden;
+    width:100%; background:var(--volt); color:var(--ink); border:none; cursor:pointer;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:1rem;
+    padding:1rem 1.4rem; border-radius:100px; margin-top:.5rem;
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    transition:transform .3s var(--easing), box-shadow .3s var(--easing);
+  }
+  .submit-btn::after{
+    content:""; position:absolute; top:0; left:-120%; width:60%; height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
+    transform:skewX(-20deg); transition:left .6s ease;
+  }
+  .submit-btn:hover{ transform:translateY(-2px); box-shadow:0 16px 40px -12px rgba(197,255,74,.6); }
+  .submit-btn:hover::after{ left:140%; }
+  .form-note{ font-size:.85rem; color:#b9b9c2; margin-top:.95rem; text-align:center; }
+
+  /* info side — lighter glass tint */
+  .contact-side{
+    position:relative;
+    background:rgba(255,255,255,.05);
+    border-top:1px solid rgba(255,255,255,.16);
+    padding:clamp(1.7rem,4vw,2.8rem); display:flex; flex-direction:column; gap:1.8rem;
+  }
+  @media(min-width:900px){ .contact-side{ border-top:none; border-left:1px solid rgba(255,255,255,.16); } }
+  .side-stat .num{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:2.4rem; line-height:1; letter-spacing:-.02em; }
+  .side-stat .num .suf{ color:var(--volt); }
+  .side-stat .cap{ font-family:'JetBrains Mono',monospace; font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; color:#b9b9c2; margin-top:.55rem; }
+  .side-steps{ display:flex; flex-direction:column; gap:1.05rem; }
+  .side-step{ display:flex; gap:.85rem; align-items:flex-start; }
+  .side-step .n{
+    flex-shrink:0; width:30px; height:30px; border-radius:50%;
+    border:1px solid rgba(197,255,74,.45); color:var(--volt);
+    background:rgba(197,255,74,.08);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:.78rem;
+  }
+  .side-step h5{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:1.08rem; margin:.25rem 0 .2rem; color:var(--paper); }
+  .side-step p{ color:#c4c4cc; font-size:.93rem; line-height:1.52; margin:0; }
+  .side-contacts{ display:flex; flex-direction:column; gap:.8rem; border-top:1px solid rgba(255,255,255,.16); padding-top:1.5rem; }
+  .side-contacts a{ color:var(--paper); text-decoration:none; font-size:.98rem; display:inline-flex; align-items:center; gap:.6rem; transition:color .25s, transform .25s; }
+  .side-contacts a:hover{ color:var(--volt); transform:translateX(3px); }
+  .side-contacts a svg{ width:18px; height:18px; stroke:var(--volt); fill:none; stroke-width:1.8; flex-shrink:0; }

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Web Development — Go Beyond Technology</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  :root{
+    /* softened light — gray/white background, dark readable text */
+    --bg:#e9ebef;
+
+    --line:#c5ff4a;
+    --line-2:rgba(0,0,0,.12);
+    --txt:#1a1a1a;
+    --txt-2:#4a4a52;
+    --txt-3:#6a6a72;
+    --lime:#c5ff4a;
+    --font-sans:'Inter',sans-serif;
+    --font-display:'Outfit',sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-sans);
+    background:linear-gradient(180deg,#fbfcff 0%,#b9bcc7 45%,#c5ff4a 100%);
+    color:var(--txt);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    margin:0;
+    overflow-x:hidden;
+  }
+  .font-display{font-family:var(--font-display);}
+  ::selection{background:var(--lime);color:#1a1a1a;}
+
+  a{text-decoration:none;}
+  .lime{color:var(--lime);}
+  .txt-2{color:var(--txt-2);}
+  .txt-3{color:var(--txt-3);}
+
+  /* ── reveal animation ── */
+  @keyframes floatUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+  .reveal{animation:floatUp .9s ease-out both;}
+  @keyframes ping{75%,100%{transform:scale(2.2);opacity:0;}}
+  .anim-ping{animation:ping 1.1s cubic-bezier(0,0,.2,1) infinite;}
+
+  /* ── glow ── */
+  .glow{position:absolute;border-radius:9999px;filter:blur(130px);pointer-events:none;z-index:0;}
+
+  /* ── eyebrow ── */
+  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:500;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--txt-3);}
+  .eyebrow .dot{width:.42rem;height:.42rem;border-radius:9999px;background:var(--lime);}
+
+  /* ════════ HERO ════════ */
+  .hero{position:relative;padding-top:6rem;padding-bottom:5rem;overflow:hidden;}
+  .hero .glow-a{top:-8rem;left:-8rem;width:32rem;height:32rem;background:rgba(240, 240, 239, 0.1);}
+  .hero .glow-b{bottom:-6rem;right:-6rem;width:26rem;height:26rem;background:rgba(255,255,255,.05);}
+  .hero-h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.2rem,5.4vw,4.4rem);line-height:1.08;letter-spacing:-.03em;}
+  .hero-sub{font-size:clamp(1rem,1.4vw,1.18rem);color:var(--txt-2);line-height:1.65;max-width:42rem;}
+  .hero-pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line-2);border-radius:9999px;padding:.4rem .9rem;font-size:.78rem;color:var(--txt-2);
+    background:rgba(255,255,255,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+
+  .btn-lime{background:var(--lime);color:#000;font-weight:600;font-size:.85rem;padding:.55rem 1.3rem;border-radius:9999px;border:none;transition:transform .2s,box-shadow .2s;white-space:nowrap;}
+  .btn-lime:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(197,255,74,.25);color:#000;}
+  .btn-ghost{border:1px solid var(--line-2);color:#1a1a1a;font-size:.85rem;font-weight:500;padding:.55rem 1.3rem;border-radius:9999px;
+    background:rgba(255,255,255,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s,border-color .2s;}
+  .btn-ghost:hover{background:rgba(255,255,255,.6);border-color:var(--line-2);color:#1a1a1a;}
+
+  /* hero visual / image area — glass frame */
+  .hero-visual{position:relative;border-radius:1.25rem;overflow:hidden;border:1px solid var(--line-2);
+    background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.55);}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;display:block;}
+  .visual-illu{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;}
+  .code-window{width:86%;background:rgba(15,15,18,.6);border:1px solid var(--line-2);border-radius:.7rem;overflow:hidden;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 20px 50px -15px rgba(0,0,0,.55);}
+  .code-bar{display:flex;gap:.4rem;padding:.7rem .9rem;border-bottom:1px solid var(--line);}
+  .code-bar span{width:.6rem;height:.6rem;border-radius:9999px;}
+  .code-body{padding:1rem 1.1rem;font-family:ui-monospace,monospace;font-size:.74rem;line-height:1.8;}
+  .code-body .ln{color:#6b6d76;margin-right:.8rem;}
+  .badge-float{position:absolute;background:rgba(255,255,255,.85);color:#000;font-weight:600;font-size:.74rem;padding:.45rem .8rem;border-radius:9999px;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.3);}
+
+  .stat-num{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.02em;}
+
+  /* ════════ SECTION SHELL ════════ */
+  .section{position:relative;padding:5.5rem 0;}
+  .section-alt{background:rgba(255,255,255,.4);}
+  .section-title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.12;letter-spacing:-.025em;}
+  .section-lead{color:var(--txt-2);font-size:1.02rem;line-height:1.65;max-width:38rem;}
+
+  /* ════════ GLASS CARDS ════════ */
+  .s-card{
+    background:rgba(255, 255, 255, 0.45);
+    border:1px solid var(--line);
+    border-radius:1rem;padding:2rem 1.7rem;height:100%;
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 40px -18px rgba(0,0,0,.25);
+    transition:border-color .3s,transform .3s,background .3s;
+  }
+  .s-card:hover{border-color:rgba(140,180,40,.6);transform:translateY(-6px);background:rgba(255,255,255,.6);}
+  .s-icon{width:3rem;height:3rem;border-radius:.8rem;display:flex;align-items:center;justify-content:center;
+    background:rgba(140,180,40,.16);color:#6f9410;font-size:1.2rem;margin-bottom:1.2rem;border:1px solid rgba(140,180,40,.3);}
+  .s-card h5{font-family:var(--font-display);font-weight:600;font-size:1.12rem;margin-bottom:.6rem;color:var(--txt);}
+  .s-card p{color:var(--txt-3);font-size:.9rem;line-height:1.6;margin:0;}
+
+  /* ════════ TECH GLASS GRID ════════ */
+  .tech-item{
+    background:rgba(255,255,255,.42);
+    border:1px solid var(--line);border-radius:.85rem;padding:1.3rem 1.2rem;height:100%;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+    transition:border-color .3s,background .3s,transform .3s;
+  }
+  .tech-item:hover{border-color:var(--line-2);background:rgba(255,255,255,.6);transform:translateY(-4px);}
+  .tech-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem;}
+  .tech-head i{font-size:1.35rem;width:1.6rem;text-align:center;}
+  .tech-head h6{font-family:var(--font-display);font-weight:600;font-size:.98rem;margin:0;color:var(--txt);}
+  .tech-item p{color:var(--txt-3);font-size:.82rem;line-height:1.55;margin:0;}
+
+  /* ════════ PROCESS ════════ */
+  .step{position:relative;padding:1.6rem 0;border-top:1px solid var(--line-2);}
+  .step:last-child{border-bottom:1px solid var(--line-2);}
+  .step-num{font-family:var(--font-display);font-weight:700;font-size:.9rem;color:#6f9410;}
+  .step h5{font-family:var(--font-display);font-weight:600;font-size:1.15rem;margin:0 0 .35rem;color:var(--txt);}
+  .step p{color:var(--txt-3);font-size:.9rem;line-height:1.6;margin:0;}
+
+  /* ════════ CTA — glass ════════ */
+  .cta-wrap{position:relative;border:1px solid var(--line-2);border-radius:1.5rem;
+    background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.3));
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 30px 70px -25px rgba(0,0,0,.3);
+    padding:3.5rem 2rem;overflow:hidden;}
+  .cta-wrap .glow-c{bottom:-10rem;right:-6rem;width:26rem;height:26rem;background:rgba(197,255,74,.14);}
+
+  .pill-tag{font-size:.74rem;color:var(--txt-2);border:1px solid var(--line-2);border-radius:9999px;padding:.3rem .8rem;
+    background:rgba(255,255,255,.45);}
+
+  /* ════════════════════════════════════════════════════════════════
+     ⚡ PREMIUM GLASS + ELECTRIC OVERLAY  (purely additive — no markup,
+     no logic, no structure changed. Only visual enhancement layer.)
+     ════════════════════════════════════════════════════════════════ */
+
+  @property --eb-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+
+  :root{
+    --neon-cyan:#22d3ee;
+    --neon-blue:#3b82f6;
+    --neon-purple:#a855f7;
+    --glass-bg:rgba(255,255,255,.45);
+    --glass-bg-2:rgba(255,255,255,.55);
+    --glass-brd:rgba(0,0,0,.10);
+    --xblur:22px;
+  }
+
+  /* ── luxury background canvas — light gray / white shade ── */
+  html{
+    background:
+      radial-gradient(1200px 820px at 12% -8%, rgba(59,130,246,.05), transparent 60%),
+      radial-gradient(1000px 720px at 112% 8%, rgba(168,85,247,.05), transparent 55%),
+      radial-gradient(900px 900px at 50% 122%, rgba(34,211,238,.04), transparent 60%),
+      linear-gradient(180deg,#dddde0 0%,#cdced1 45%,#dbdee4 100%);
+    background-attachment:fixed;
+  }
+  body{ background:transparent !important; position:relative; letter-spacing:.1px; }
+
+  /* ── drifting particle field ── */
+  body::before{
+    content:""; position:fixed; inset:-25%; z-index:-1; pointer-events:none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, rgba(0,0,0,.10), transparent),
+      radial-gradient(2px 2px at 70% 62%, rgba(34,211,238,.16), transparent),
+      radial-gradient(1.5px 1.5px at 40% 82%, rgba(168,85,247,.14), transparent),
+      radial-gradient(1.5px 1.5px at 85% 24%, rgba(0,0,0,.08), transparent),
+      radial-gradient(2px 2px at 55% 14%, rgba(59,130,246,.14), transparent);
+    background-size:620px 620px,720px 720px,520px 520px,660px 660px,560px 560px;
+    animation:xDrift 70s linear infinite; opacity:.5;
+  }
+  /* ── floating glowing ambient orbs ── */
+  body::after{
+    content:""; position:fixed; z-index:-1; pointer-events:none; top:-12%; left:-6%;
+    width:58vmax; height:58vmax;
+    background:
+      radial-gradient(circle at 32% 32%, rgba(34,211,238,.10), transparent 55%),
+      radial-gradient(circle at 68% 68%, rgba(168,85,247,.08), transparent 55%);
+    filter:blur(42px); animation:xOrb 26s ease-in-out infinite alternate;
+  }
+  @keyframes xDrift{ to{ transform:translate3d(-130px,-170px,0); } }
+  @keyframes xOrb{ 0%{transform:translate3d(0,0,0) scale(1);} 100%{transform:translate3d(13vw,11vh,0) scale(1.18);} }
+
+  /* enhance existing glows into living orbs */
+  .glow{ animation:xOrb 22s ease-in-out infinite alternate; }
+  .hero .glow-b{ animation:xOrb 28s ease-in-out infinite alternate-reverse; }
+
+  /* ════════ GLASS SURFACES + ELECTRIC BORDERS ════════ */
+  .s-card, .tech-item, .cta-wrap, .hero-visual{
+    position:relative; isolation:isolate; overflow:hidden;
+    background:var(--glass-bg) !important;
+    -webkit-backdrop-filter:blur(var(--xblur)) saturate(150%);
+            backdrop-filter:blur(var(--xblur)) saturate(150%);
+    border:1px solid var(--glass-brd) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.6),
+      inset 0 -1px 0 rgba(0,0,0,.04),
+      0 22px 55px -24px rgba(0,0,0,.3) !important;
+    transition:transform .42s cubic-bezier(.2,.7,.2,1), box-shadow .42s ease, border-color .42s ease;
+  }
+
+  /* electric flowing neon ring (masked to the border only) */
+  .s-card::before, .tech-item::before, .cta-wrap::before, .hero-visual::before{
+    content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    border-radius:inherit; padding:1.4px;
+    background:conic-gradient(from var(--eb-angle),
+      transparent 0deg,
+      var(--neon-cyan) 55deg,
+      var(--neon-blue) 120deg,
+      var(--neon-purple) 185deg,
+      transparent 250deg,
+      transparent 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    animation:ebSpin 6s linear infinite, ebPulse 4.5s ease-in-out infinite;
+    will-change:transform, opacity;
+  }
+  @keyframes ebSpin{ to{ --eb-angle:360deg; } }
+  @keyframes ebPulse{ 0%,100%{opacity:.4;} 50%{opacity:.72;} }
+
+  /* glass shine sweep (top layer, subtle, sweeps on hover) */
+  .s-card::after, .tech-item::after, .cta-wrap::after, .hero-visual::after{
+    content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+    border-radius:inherit;
+    background:linear-gradient(115deg, transparent 32%, rgba(255,255,255,.4) 48%, rgba(255,255,255,0) 60%);
+    transform:translateX(-120%); transition:transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .s-card:hover::after, .tech-item:hover::after, .cta-wrap:hover::after, .hero-visual:hover::after{ transform:translateX(120%); }
+
+  /* keep real content above the ring */
+  .s-card > *, .tech-item > *, .cta-wrap > *, .hero-visual > *{ position:relative; z-index:2; }
+
+  /* hover: smooth lift + scale + stronger neon bloom */
+  .s-card:hover, .tech-item:hover, .cta-wrap:hover, .hero-visual:hover{
+    transform:translateY(-8px) scale(1.02);
+    border-color:#c5ff4a !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.7),
+      0 32px 75px -26px rgba(0,0,0,.35),
+      0 0 32px rgba(34,211,238,.20),
+      0 0 64px rgba(168,85,247,.14) !important;
+  }
+  .s-card:hover::before, .tech-item:hover::before, .cta-wrap:hover::before, .hero-visual:hover::before{
+    filter:brightness(1.45) saturate(1.3);
+    animation-duration:3s, 4.5s;
+  }
+
+  /* inner glass depth — icon tiles & code window */
+  .s-icon{
+    background:linear-gradient(145deg, rgba(140,180,40,.22), rgba(140,180,40,.08)) !important;
+    border:1px solid rgba(140,180,40,.32) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 18px rgba(140,180,40,.12);
+  }
+  .code-window{ -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+
+  /* ════════ GLASS BUTTONS — neon edge + sweep + ripple ════════ */
+  .btn-lime, .btn-ghost{
+    position:relative; overflow:hidden;
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    transition:transform .3s ease, box-shadow .3s ease, background .3s ease;
+  }
+  .btn-lime{
+    background:linear-gradient(135deg,#d6ff62,#aef000) !important;
+    box-shadow:0 0 0 1px rgba(197,255,74,.45), 0 8px 24px -8px rgba(197,255,74,.5), inset 0 1px 0 rgba(255,255,255,.55) !important;
+  }
+  .btn-lime:hover{
+    transform:translateY(-2px) scale(1.02);
+    box-shadow:0 0 0 1px rgba(197,255,74,.65), 0 12px 32px -6px rgba(197,255,74,.6), 0 0 26px rgba(197,255,74,.4), inset 0 1px 0 rgba(255,255,255,.65) !important;
+  }
+  .btn-ghost{
+    background:var(--glass-bg-2) !important;
+    border:1px solid var(--glass-brd) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 1px rgba(34,211,238,.16) !important;
+  }
+  .btn-ghost:hover{
+    transform:translateY(-2px) scale(1.02);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 1px rgba(34,211,238,.42), 0 0 26px rgba(34,211,238,.28) !important;
+  }
+  /* shine sweep */
+  .btn-lime::after, .btn-ghost::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.4) 50%, transparent 65%);
+    transform:translateX(-130%); transition:transform .6s ease;
+  }
+  .btn-lime:hover::after, .btn-ghost:hover::after{ transform:translateX(130%); }
+  /* soft ripple on press (CSS-only) */
+  .btn-lime::before, .btn-ghost::before{
+    content:""; position:absolute; left:50%; top:50%;
+    width:12px; height:12px; border-radius:50%;
+    background:rgba(255,255,255,.45);
+    transform:translate(-50%,-50%) scale(0); opacity:0; pointer-events:none;
+  }
+  .btn-lime:active::before, .btn-ghost:active::before{ animation:xRipple .55s ease-out; }
+  @keyframes xRipple{ 0%{transform:translate(-50%,-50%) scale(0); opacity:.35;} 100%{transform:translate(-50%,-50%) scale(26); opacity:0;} }
+
+  /* glassy pills */
+  .hero-pill, .pill-tag{
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  }
+
+  /* ════════ TYPOGRAPHY POLISH ════════ */
+  .hero-h1{ letter-spacing:-.035em; }
+  .section-title{ letter-spacing:-.03em; }
+  .lime{ color:#7a9e10; text-shadow:0 0 22px rgba(197,255,74,.28); }
+  .eyebrow{ letter-spacing:.26em; }
+
+  /* ════════ ACCESSIBILITY: respect reduced motion ════════ */
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation:none !important; transition:none !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <div class="container position-relative" style="z-index:1;">
+    <div class="row align-items-center g-5">
+
+      <!-- left copy -->
+      <div class="col-lg-6 reveal">
+        <span class="hero-pill mb-4"><span class="anim-ping" style="width:.4rem;height:.4rem;border-radius:9999px;background:var(--lime);display:inline-block;"></span> Web Development Studio · 2026</span>
+        <h1 class="hero-h1 mb-4">
+          We build <span class="lime">modern websites</span><br class="d-none d-sm-block"> that scale your business.
+        </h1>
+        <p class="hero-sub mb-4">
+          Extraordinary 2026 UI paired with powerful, secure backends. From the first
+          pixel to production deployment — we engineer fast, reliable, future-ready
+          web experiences your customers will love.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <a href="#contact" class="btn-lime">Start your project →</a>
+          <a href="#services" class="btn-ghost">See what we do</a>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="pill-tag">Responsive</span>
+          <span class="pill-tag">SEO-ready</span>
+          <span class="pill-tag">Lightning fast</span>
+          <span class="pill-tag">Secure</span>
+        </div>
+      </div>
+
+      <!-- right visual / IMAGE AREA -->
+      <div class="col-lg-6 reveal" style="animation-delay:.15s;">
+        <div class="hero-visual">
+          <!--
+            ⬇️ REPLACE: apni web-dev image yahan daalo. Niche wali .visual-illu
+            div ko hata kar ye uncomment kar do:
+            <img src="your-web-development-image.jpg" alt="Web development">
+          -->
+          <div class="visual-illu">
+            <div class="code-window">
+              <div class="code-bar">
+                <span style="background:#ff5f57;"></span>
+                <span style="background:#febc2e;"></span>
+                <span style="background:#28c840;"></span>
+              </div>
+              <div class="code-body">
+                <div><span class="ln">1</span><span style="color:#c5ff4a;">&lt;section</span> <span style="color:#7dd3fc;">class</span>=<span style="color:#fda4af;">"hero"</span><span style="color:#c5ff4a;">&gt;</span></div>
+                <div><span class="ln">2</span>&nbsp;&nbsp;<span style="color:#c5ff4a;">&lt;h1&gt;</span><span style="color:#e4e4e7;">We craft the web</span><span style="color:#c5ff4a;">&lt;/h1&gt;</span></div>
+                <div><span class="ln">3</span>&nbsp;&nbsp;<span style="color:#a78bfa;">$user</span><span style="color:#e4e4e7;">-&gt;</span><span style="color:#7dd3fc;">build</span>()<span style="color:#e4e4e7;">;</span></div>
+                <div><span class="ln">4</span><span style="color:#c5ff4a;">&lt;/section&gt;</span></div>
+              </div>
+            </div>
+            <div class="badge-float" style="top:1rem;right:1rem;"><i class="fa-solid fa-bolt" style="color:#7a9e10;"></i> Fast</div>
+            <div class="badge-float" style="bottom:1rem;left:1rem;"><i class="fa-solid fa-shield-halved" style="color:#7a9e10;"></i> Secure</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- stats strip -->
+    <div class="row text-center text-lg-start mt-5 pt-4 g-4 reveal" style="animation-delay:.3s;border-top:1px solid var(--line-2);">
+      <div class="col-6 col-lg-3"><div class="stat-num lime">3+</div><div class="txt-3 small">Years experience</div></div>
+      <div class="col-6 col-lg-3"><div class="stat-num">50+</div><div class="txt-3 small">Projects delivered</div></div>
+      <div class="col-6 col-lg-3"><div class="stat-num">100%</div><div class="txt-3 small">Client-focused work</div></div>
+      <div class="col-6 col-lg-3"><div class="stat-num">∞</div><div class="txt-3 small">Designs imaginable</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════ SERVICES ════════════════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow mb-3"><span class="dot"></span> What we do</span>
+      <h2 class="section-title mt-3">Everything your website needs</h2>
+      <p class="section-lead mx-auto mt-3">End-to-end web development — design, build, and deploy. One team, every layer of the stack.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="s-card">
+          <div class="s-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h5>Modern 2026 UI/UX</h5>
+          <p>World-class, pixel-perfect interfaces — any design imaginable, brought to life with smooth motion and clean detail.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" style="animation-delay:.05s;">
+        <div class="s-card">
+          <div class="s-icon"><i class="fa-solid fa-server"></i></div>
+          <h5>Backend Engineering</h5>
+          <p>Authentication, secure logins, custom CMS, and stress-free database work — fully scalable and maintainable.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" style="animation-delay:.1s;">
+        <div class="s-card">
+          <div class="s-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <h5>Responsive Websites</h5>
+          <p>Flawless on every screen — mobile, tablet, and desktop — built with a mobile-first, accessibility-minded approach.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" style="animation-delay:.15s;">
+        <div class="s-card">
+          <div class="s-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+          <h5>E-commerce &amp; Portals</h5>
+          <p>Online stores, dashboards, and customer portals with payments, carts, and admin panels — ready to grow.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" style="animation-delay:.2s;">
+        <div class="s-card">
+          <div class="s-icon"><i class="fa-solid fa-gauge-high"></i></div>
+          <h5>Performance &amp; SEO</h5>
+          <p>Optimized load times, clean code, and search-friendly structure so you rank higher and convert better.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" style="animation-delay:.25s;">
+        <div class="s-card">
+          <div class="s-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h5>Maintenance &amp; Support</h5>
+          <p>Ongoing updates, bug fixes, and improvements — your site stays secure, current, and running smoothly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TECHNOLOGIES ════════════════ -->
+<section class="section section-alt" id="tech">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow mb-3"><span class="dot"></span> Our stack</span>
+      <h2 class="section-title mt-3">Technologies we master</h2>
+      <p class="section-lead mx-auto mt-3">Modern, industry-trusted tools — chosen to keep your project fast, reliable, and future-ready.</p>
+    </div>
+
+    <div class="row g-3 g-md-4">
+      <div class="col-6 col-md-4 col-lg-3 reveal">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-brands fa-html5" style="color:#e34f26;"></i><h6>HTML5</h6></div>
+          <p>Semantic, accessible markup — the solid foundation of every page.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal" style="animation-delay:.04s;">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-brands fa-css3-alt" style="color:#1572b6;"></i><h6>CSS3</h6></div>
+          <p>Pixel-perfect styling, animations, and fluid responsive layouts.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal" style="animation-delay:.08s;">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-brands fa-js" style="color:#d4b300;"></i><h6>JavaScript</h6></div>
+          <p>Interactive, dynamic experiences and modern ES2026 features.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal" style="animation-delay:.12s;">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-brands fa-react" style="color:#1ca0c4;"></i><h6>React</h6></div>
+          <p>Fast, component-based UIs for scalable single-page apps.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal" style="animation-delay:.16s;">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-brands fa-vuejs" style="color:#42b883;"></i><h6>Vue / Alpine</h6></div>
+          <p>Lightweight reactivity for smooth, snappy front-end interactions.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal" style="animation-delay:.2s;">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-brands fa-bootstrap" style="color:#7952b3;"></i><h6>Bootstrap / Tailwind</h6></div>
+          <p>Rapid, consistent, fully responsive design systems.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal" style="animation-delay:.24s;">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-brands fa-php" style="color:#6671b3;"></i><h6>PHP</h6></div>
+          <p>Reliable server-side logic powering dynamic, data-driven sites.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal" style="animation-delay:.28s;">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-brands fa-laravel" style="color:#ff2d20;"></i><h6>Laravel</h6></div>
+          <p>Elegant PHP framework for secure auth, APIs, and clean architecture.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal" style="animation-delay:.32s;">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-solid fa-database" style="color:#2a8fa0;"></i><h6>MySQL</h6></div>
+          <p>Structured, optimized databases for stress-free data handling.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal" style="animation-delay:.36s;">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-solid fa-plug" style="color:#7a9e10;"></i><h6>REST APIs</h6></div>
+          <p>Clean, well-documented APIs connecting your apps and services.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal" style="animation-delay:.4s;">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-brands fa-git-alt" style="color:#f05032;"></i><h6>Git &amp; GitHub</h6></div>
+          <p>Version-controlled, collaborative workflows with safe deployments.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal" style="animation-delay:.44s;">
+        <div class="tech-item">
+          <div class="tech-head"><i class="fa-solid fa-cloud" style="color:#7a9e10;"></i><h6>Hosting &amp; Deploy</h6></div>
+          <p>Smooth domain setup, SSL, and reliable cloud deployment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ PROCESS ════════════════ -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5 reveal">
+        <span class="eyebrow mb-3"><span class="dot"></span> How we work</span>
+        <h2 class="section-title mt-3 mb-3">A clear, confident process</h2>
+        <p class="section-lead mb-4">No guesswork. From idea to launch, you always know exactly where your project stands — delivered on time, every time.</p>
+        <a href="#contact" class="btn-lime">Let's build yours →</a>
+      </div>
+      <div class="col-lg-7 reveal" style="animation-delay:.1s;">
+        <div class="step">
+          <div class="row"><div class="col-auto"><span class="step-num">01</span></div>
+          <div class="col"><h5>Discover &amp; Plan</h5><p>We understand your goals, audience, and scope — then map a clear plan and timeline.</p></div></div>
+        </div>
+        <div class="step">
+          <div class="row"><div class="col-auto"><span class="step-num">02</span></div>
+          <div class="col"><h5>Design the UI</h5><p>Modern 2026 mockups crafted to match your brand — reviewed with you before a single line of code.</p></div></div>
+        </div>
+        <div class="step">
+          <div class="row"><div class="col-auto"><span class="step-num">03</span></div>
+          <div class="col"><h5>Develop &amp; Engineer</h5><p>Clean front-end and secure Laravel back-end built together — fast, scalable, and tested.</p></div></div>
+        </div>
+        <div class="step">
+          <div class="row"><div class="col-auto"><span class="step-num">04</span></div>
+          <div class="col"><h5>Launch &amp; Support</h5><p>We deploy, optimize, and stay on — keeping your site secure, current, and growing.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow mb-3"><span class="dot"></span> Why choose us</span>
+      <h2 class="section-title mt-3">Trusted by clients worldwide</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="s-card text-center"><div class="s-icon mx-auto"><i class="fa-solid fa-clock"></i></div><h5>On-Time Delivery</h5><p>Your project, delivered fast without ever cutting corners on quality.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="animation-delay:.07s;">
+        <div class="s-card text-center"><div class="s-icon mx-auto"><i class="fa-solid fa-medal"></i></div><h5>3+ Years Experience</h5><p>Real-world projects delivered for clients across industries.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="animation-delay:.14s;">
+        <div class="s-card text-center"><div class="s-icon mx-auto"><i class="fa-solid fa-comments"></i></div><h5>Clear Communication</h5><p>Honest updates and full transparency at every stage of the build.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="animation-delay:.21s;">
+        <div class="s-card text-center"><div class="s-icon mx-auto"><i class="fa-solid fa-heart"></i></div><h5>Built to Last</h5><p>Clean, maintainable code that keeps performing long after launch.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ CTA ════════════════ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="cta-wrap text-center reveal">
+      <div class="glow glow-c"></div>
+      <div class="position-relative" style="z-index:1;">
+        <h2 class="section-title mb-3">Ready to build something great?</h2>
+        <p class="section-lead mx-auto mb-4">Tell us about your idea — we'll turn it into a fast, beautiful, future-ready website.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="mailto:hello@gobeyond.tech" class="btn-lime">Start your project →</a>
+          <a href="#" class="btn-ghost">View our work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

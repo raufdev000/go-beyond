@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Northbyte Systems</title>
+
+<!-- Bootstrap 5.3 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#050505;          /* black  */
+    --paper:#ffffff;        /* white  */
+    --volt:#c5ff4a;         /* accent */
+    --slate:#6a6a72;        /* muted  */
+    --line:rgba(106,106,114,.28);
+    --panel:#0f0f10;
+    --easing:cubic-bezier(.16,1,.3,1);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  .zero{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:var(--volt);color:var(--ink)}
+
+  .font-display{font-family:'Space Grotesk',sans-serif}
+  .font-mono{font-family:'JetBrains Mono',monospace}
+
+  /* ---------- utility bits ---------- */
+  .eyebrow{
+
+    font-size:.74rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--volt);
+    display:inline-flex;
+    align-items:center;
+    gap:.6rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:1px;
+    background:var(--volt);
+    display:inline-block;
+  }
+  .muted{color:var(--slate)}
+  .volt{color:var(--volt)}
+
+  /* ---------- nav ---------- */
+  .nb-nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,10,10,.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nb-brand{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:1.18rem;letter-spacing:-.01em;
+    color:var(--paper);text-decoration:none;
+    display:flex;align-items:center;gap:.55rem;
+  }
+  .nb-brand .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--volt);
+    box-shadow:0 0 14px var(--volt);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .nb-link{
+    color:var(--slate);text-decoration:none;font-size:.9rem;font-weight:500;
+    transition:color .25s var(--easing);position:relative;
+  }
+  .nb-link:hover{color:var(--paper)}
+  .nb-cta{
+    background:var(--volt);color:var(--ink);
+    font-weight:600;font-size:.88rem;
+    padding:.55rem 1.15rem;border-radius:100px;border:none;
+    text-decoration:none;display:inline-block;
+    transition:transform .3s var(--easing),box-shadow .3s var(--easing);
+  }
+  .nb-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--volt)}
+
+  /* ---------- hero ---------- */
+  .zero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(3rem,7vw,5rem)}
+.zero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:clamp(2.4rem,6vw,4.6rem);   /* thoda chhota max taa-ke overflow na ho */
+  line-height:1.04;
+  letter-spacing:-.025em;
+  margin:1.4rem 0 1.4rem;
+  overflow-wrap:break-word;             /* lambay shabd toot kar wrap hon */
+  word-break:break-word;
+}.zero h1 .ol{
+  position:relative;
+  color:var(--volt);
+  display:inline-block;   /* underline sahi rahe, lekin wrap bhi ho sake */
+}
+  .zero h1 .ol::after{
+    content:"";position:absolute;left:0;bottom:.08em;
+    width:100%;height:.09em;background:var(--volt);
+    transform:scaleX(0);transform-origin:left;
+    animation:underline 1s var(--easing) 1.1s forwards;
+  }
+  @keyframes underline{to{transform:scaleX(1)}}
+  .zero p.lead{
+    color:var(--slate);font-size:1.08rem;line-height:1.65;
+    max-width:30rem;margin-bottom:2rem;
+  }
+  .zero-actions{display:flex;gap:.9rem;flex-wrap:wrap}
+  .btn-ghost{
+    background:transparent;color:var(--paper);
+    border:1px solid var(--line);
+    padding:.7rem 1.4rem;border-radius:100px;
+    font-weight:500;font-size:.92rem;text-decoration:none;
+    display:inline-flex;align-items:center;gap:.5rem;
+    transition:border-color .3s var(--easing),background .3s var(--easing);
+  }
+  .btn-ghost:hover{border-color:var(--volt);background:rgba(197,255,74,.06)}
+  .btn-solid{
+    background:var(--volt);color:var(--ink);
+    padding:.7rem 1.5rem;border-radius:100px;
+    font-weight:600;font-size:.92rem;text-decoration:none;
+    display:inline-flex;align-items:center;gap:.5rem;
+    transition:transform .3s var(--easing),box-shadow .3s var(--easing);
+  }
+  .btn-solid:hover{transform:translateY(-2px);box-shadow:0 12px 34px -10px var(--volt)}
+
+  /* ---------- signature: system panel ---------- */
+  .sys-panel{
+    background:var(--ink);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:1.4rem;
+    position:relative;overflow:hidden;
+  }
+  .sys-panel::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(420px 200px at 80% 0%,rgba(197,255,74,.10),transparent 70%);
+    pointer-events:none;
+  }
+  .sys-head{
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid var(--line);padding-bottom:.9rem;margin-bottom:1.1rem;
+  }
+  .sys-dots{display:flex;gap:.4rem}
+  .sys-dots span{width:9px;height:9px;border-radius:50%;background:var(--slate);opacity:.5}
+  .sys-dots span:first-child{background:var(--volt);opacity:1}
+  .sys-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--slate);letter-spacing:.08em}
+  .sys-row{
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;font-size:.8rem;
+    padding:.35rem 0;color:var(--paper);
+  }
+  .sys-row .k{color:var(--slate)}
+  .sys-row .v{color:var(--volt)}
+  /* equalizer */
+  .equal{display:flex;align-items:flex-end;gap:4px;height:64px;margin:1.1rem 0 .4rem}
+  .equal span{
+    flex:1;background:var(--volt);border-radius:3px 3px 0 0;
+    opacity:.85;animation:eq 1.4s ease-in-out infinite;
+  }
+  @keyframes eq{0%,100%{height:18%}50%{height:100%}}
+  .ticker{
+    font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--slate);
+    border-top:1px solid var(--line);padding-top:.8rem;margin-top:.6rem;
+  }
+  .ticker .cursor{
+    display:inline-block;width:7px;height:13px;background:var(--volt);
+    margin-left:3px;vertical-align:middle;animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- stats ---------- */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:2.4rem 0;text-align:center;position:relative}
+  .stat .num{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(2.2rem,4.5vw,3.2rem);line-height:1;letter-spacing:-.02em;
+  }
+  .stat .num .suf{color:var(--volt)}
+  .stat .cap{
+    font-family:'JetBrains Mono',monospace;font-size:.72rem;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-top:.7rem;
+  }
+  @media(min-width:768px){.stat:not(:last-child)::after{content:"";position:absolute;right:0;top:25%;height:50%;width:1px;background:var(--line)}}
+
+  /* ---------- section heading ---------- */
+  .sec{padding:clamp(3.5rem,8vw,6rem) 0}
+  .sec-title{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.06;letter-spacing:-.022em;
+    margin:1rem 0 0;
+  }
+
+  /* ---------- capability cards ---------- */
+  .cap-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:1.9rem 1.7rem;
+    height:100%;
+    position:relative;overflow:hidden;
+    transition:transform .4s var(--easing),border-color .4s var(--easing);
+  }
+  .cap-card::before{   /* cursor spotlight */
+    content:"";position:absolute;inset:0;opacity:0;
+    background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(197,255,74,.12),transparent 60%);
+    transition:opacity .4s var(--easing);pointer-events:none;
+  }
+  .cap-card:hover{transform:translateY(-6px);border-color:rgba(197,255,74,.5)}
+  .cap-card:hover::before{opacity:1}
+  .cap-idx{
+    font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--slate);
+    letter-spacing:.1em;
+  }
+  .cap-icon{
+    width:46px;height:46px;border-radius:12px;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    margin:1.1rem 0 1.2rem;
+    transition:background .35s var(--easing),border-color .35s var(--easing);
+  }
+  .cap-card:hover .cap-icon{background:var(--volt);border-color:var(--volt)}
+  .cap-icon svg{stroke:var(--volt);transition:stroke .35s var(--easing)}
+  .cap-card:hover .cap-icon svg{stroke:var(--ink)}
+  .cap-card h3{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.22rem;
+    letter-spacing:-.01em;margin:0 0 .6rem;
+  }
+  .cap-card p{color:var(--slate);font-size:.94rem;line-height:1.6;margin:0}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;padding:1.5rem 0;white-space:nowrap;
+  }
+  .marquee-track{display:inline-flex;gap:3.5rem;animation:scroll 26s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.5rem;
+    color:var(--slate);letter-spacing:-.01em;display:inline-flex;align-items:center;gap:3.5rem;
+  }
+  .marquee-track span::after{content:"✦";color:var(--volt);font-size:.9rem}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- values ---------- */
+  .value-row{
+    display:flex;gap:1.4rem;padding:1.7rem 0;border-top:1px solid var(--line);
+    align-items:flex-start;
+  }
+  .value-row:last-child{border-bottom:1px solid var(--line)}
+  .value-no{
+    font-family:'JetBrains Mono',monospace;color:var(--volt);font-size:.82rem;
+    padding-top:.35rem;min-width:42px;
+  }
+  .value-row h4{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.3rem;
+    margin:0 0 .4rem;letter-spacing:-.01em;
+  }
+  .value-row p{color:var(--slate);margin:0;font-size:.96rem;line-height:1.6;max-width:38rem}
+
+  /* ---------- cta band ---------- */
+  .cta-band{
+    background:var(--volt);color:var(--ink);
+    border-radius:22px;padding:clamp(2.4rem,5vw,3.6rem);
+    text-align:center;
+  }
+  .cta-band h2{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.02em;margin:0 0 1.4rem;
+  }
+  .cta-band .btn-dark{
+    background:var(--ink);color:var(--paper);
+    padding:.8rem 1.8rem;border-radius:100px;font-weight:600;text-decoration:none;
+    display:inline-block;transition:transform .3s var(--easing)}
+  .cta-band .btn-dark:hover{transform:translateY(-2px)}
+
+  /* ---------- footer ---------- */
+  .nb-foot{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--slate);font-size:.85rem}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--easing),transform .9s var(--easing)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}
+  .reveal.d2{transition-delay:.16s}
+  .reveal.d3{transition-delay:.24s}
+  .reveal.d4{transition-delay:.32s}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .hero h1 .ol::after{transform:scaleX(1)}
+  }
+</style>
+</head>
+<body>
+
+
+
+<!-- ============ HERO ============ -->
+<header class="zero" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="eyebrow reveal">About Northbyte Systems</span>
+        <h1 class="reveal d1">We keep the systems your business <span class="ol">runs on</span> online.</h1>
+        <p class="lead reveal d2">Northbyte is an infrastructure and security team for companies that can't afford downtime. We design, run, and defend the cloud, networks, and tooling behind everyday operations — quietly, around the clock.</p>
+        <div class="zero-actions reveal d3">
+          <a href="#work" class="btn-solid">Explore our work →</a>
+          <a href="#values" class="btn-ghost">How we operate</a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <!-- SIGNATURE: live system panel -->
+        <div class="sys-panel reveal d2">
+          <div class="sys-head">
+            <div class="sys-dots"><span></span><span></span><span></span></div>
+            <div class="sys-label">northbyte · noc — live</div>
+          </div>
+          <div class="sys-row"><span class="k">infrastructure</span><span class="v">operational</span></div>
+          <div class="sys-row"><span class="k">threat surface</span><span class="v">monitored</span></div>
+          <div class="sys-row"><span class="k">avg. response</span><span class="v">8m 12s</span></div>
+          <div class="equal" id="equal"></div>
+          <div class="ticker">> all 1,240 endpoints healthy · scanning<span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="container">
+    <div class="row">
+      <div class="col-6 col-md-3 stat reveal">
+        <div class="num"><span data-count="12"></span></div>
+        <div class="cap">Years operating</div>
+      </div>
+      <div class="col-6 col-md-3 stat reveal d1">
+        <div class="num"><span data-count="99.98" data-dec="2"></span><span class="suf">%</span></div>
+        <div class="cap">Average uptime</div>
+      </div>
+      <div class="col-6 col-md-3 stat reveal d2">
+        <div class="num"><span data-count="180"></span><span class="suf">+</span></div>
+        <div class="cap">Clients secured</div>
+      </div>
+      <div class="col-6 col-md-3 stat reveal d3">
+        <div class="num"><span data-count="24"></span><span class="suf">/7</span></div>
+        <div class="cap">Live monitoring</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPABILITIES ============ -->
+<section class="sec" id="work">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-7">
+        <span class="eyebrow reveal">What we do</span>
+        <h2 class="sec-title reveal d1">Four disciplines, one accountable team.</h2>
+      </div>
+      <div class="col-lg-5 d-flex align-items-end">
+        <p class="muted reveal d2 mb-0" style="font-size:.98rem;line-height:1.6">No handoffs between vendors. The engineers & designers who build your stack are the ones who answer when something breaks.</p>
+      </div>
+    </div>
+<div class="row g-4">
+  <!-- card 1 -->
+  <div class="col-md-6 col-lg-3 reveal">
+    <div class="cap-card">
+      <div class="cap-idx">01</div>
+      <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M2 5h20v12H2zM2 9h20M8 21h8"/></svg></div>
+      <h3>Web & E-Commerce</h3>
+      <p>From marketing sites to full online stores — fast, scalable, and built to convert.</p>
+      <div class="cap-tags">
+        <span class="cap-tag">Web Development</span>
+        <span class="cap-tag">App Development</span>
+        <span class="cap-tag">WordPress</span>
+        <span class="cap-tag">E-commerce</span>
+        <span class="cap-tag">Shopify</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- card 2 -->
+  <div class="col-md-6 col-lg-3 reveal d1">
+    <div class="cap-card">
+      <div class="cap-idx">02</div>
+      <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 19l7-7-4-4-7 7v4zM16 6l2-2 4 4-2 2M3 21l4-1"/></svg></div>
+      <h3>Design</h3>
+      <p>Interfaces and brand visuals that look sharp and actually guide your users.</p>
+      <div class="cap-tags">
+        <span class="cap-tag">UI/UX Design</span>
+        <span class="cap-tag">Graphic Design</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- card 3 -->
+  <div class="col-md-6 col-lg-3 reveal d2">
+    <div class="cap-card">
+      <div class="cap-idx">03</div>
+      <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M23 7l-7 5 7 5V7zM1 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H1z"/></svg></div>
+      <h3>Creative & Motion</h3>
+      <p>Video, motion, and 3D work that makes your brand impossible to scroll past.</p>
+      <div class="cap-tags">
+        <span class="cap-tag">Video Editing</span>
+        <span class="cap-tag">Motion Graphics</span>
+        <span class="cap-tag">3D Modeling</span>
+        <span class="cap-tag">2D & 3D Animation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- card 4 -->
+  <div class="col-md-6 col-lg-3 reveal d3">
+    <div class="cap-card">
+      <div class="cap-idx">04</div>
+      <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+      <h3>Marketing</h3>
+      <p>Get found and get clicks — search, social, and paid campaigns that perform.</p>
+      <div class="cap-tags">
+        <span class="cap-tag">SEO</span>
+        <span class="cap-tag">Digital Marketing</span>
+        <span class="cap-tag">Meta Ads</span>
+        <span class="cap-tag">Google Ads</span>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Kubernetes</span><span>Zero-Trust</span><span>Terraform</span><span>SOC&nbsp;2</span><span>Observability</span><span>DevSecOps</span>
+    <span>Kubernetes</span><span>Zero-Trust</span><span>Terraform</span><span>SOC&nbsp;2</span><span>Observability</span><span>DevSecOps</span>
+  </div>
+</div>
+
+<!-- ============ VALUES ============ -->
+<section class="sec" id="values">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <span class="eyebrow reveal">How we operate</span>
+        <h2 class="sec-title reveal d1">Principles that show up in the work.</h2>
+        <p class="muted reveal d2 mt-3" style="line-height:1.65">We're measured on outcomes, not tickets closed. These are the standards we hold ourselves to on every account.</p>
+      </div>
+      <div class="col-lg-8">
+        <div class="value-row reveal">
+          <div class="value-no">01</div>
+          <div><h4>Own the outcome</h4><p>When something goes wrong, we don't point at another vendor. We hold the whole stack, so the fix is ours to deliver.</p></div>
+        </div>
+        <div class="value-row reveal d1">
+          <div class="value-no">02</div>
+          <div><h4>Default to transparency</h4><p>Live dashboards, plain-language reports, and honest timelines. You always know the real state of your systems.</p></div>
+        </div>
+        <div class="value-row reveal d2">
+          <div class="value-no">03</div>
+          <div><h4>Secure by design</h4><p>Security isn't a phase we bolt on. It's baked into every architecture decision from the first whiteboard sketch.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="sec" id="contact" style="padding-top:0">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Let's make downtime someone else's problem.</h2>
+      <a href="#" class="btn-dark">Book an infrastructure review</a>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  /* equalizer bars */
+  (function(){
+    const el = document.getElementById('equal');
+    if(!el) return;
+    for(let i=0;i<28;i++){
+      const s = document.createElement('span');
+      s.style.animationDelay = (Math.random()*1.4).toFixed(2)+'s';
+      s.style.animationDuration = (1+Math.random()*0.9).toFixed(2)+'s';
+      el.appendChild(s);
+    }
+  })();
+
+  /* scroll reveal — repeats every time on scroll up & down */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('in');
+      else e.target.classList.remove('in');   // leave hote hi reset → dobara animate
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* animated counters — re-run every time they enter view */
+  function runCount(el){
+    if(el.dataset.running === '1') return;      // double-run guard
+    el.dataset.running = '1';
+    const target = parseFloat(el.dataset.count);
+    const dec = parseInt(el.dataset.dec||0);
+    const dur = 1400; const t0 = performance.now();
+    function step(now){
+      const p = Math.min((now-t0)/dur,1);
+      const eased = 1-Math.pow(1-p,3);
+      el.textContent = (target*eased).toFixed(dec);
+      if(p<1){ requestAnimationFrame(step); }
+      else { el.textContent = target.toFixed(dec); el.dataset.running = '0'; }
+    }
+    requestAnimationFrame(step);
+  }
+  const countIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) runCount(e.target);   // unobserve nahi → bar bar chalega
+    });
+  },{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>countIO.observe(el));
+
+  /* cursor spotlight on cards */
+  document.querySelectorAll('.cap-card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+      card.style.setProperty('--my',(e.clientY-r.top)+'px');
+    });
+  });
+</script>
+</body>
+</html>
