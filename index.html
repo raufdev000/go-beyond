@@ -402,7 +402,7 @@ main{
   .cap-icon svg{stroke:var(--volt);transition:stroke .35s var(--easing)}
   .cap-card:hover .cap-icon svg{stroke:var(--ink)}
   .cap-card h3{
-    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.22rem;
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.22rem;color: #c5ff4a;
     letter-spacing:-.01em;margin:0 0 .6rem;
   }
   .cap-card p{color:var(--slate);font-size:1rem;line-height:1.62;margin:0}
@@ -517,8 +517,9 @@ main{
             --font-display: 'Outfit', sans-serif;
             --color-accent: #9AF23A;     /* softer modern lime */
             --color-bg-base: #F8F9FC;    /* improved background */
-            --color-primary: #18181B;
+            --color-primary: #050505;
             --color-secondary: #6B7280;
+            --color-thirdy: #b1b1b4;
             --color-border: #E5E7EB;
         }
 
@@ -723,7 +724,7 @@ main{
         /* ── compact service boxes (about / work) ── */
         .cap-card.cap-sm{ padding:1.4rem 1.3rem; border-radius:14px; }
         .cap-card.cap-sm .cap-icon{ width:40px; height:40px; margin:.85rem 0 .95rem; }
-        .cap-card.cap-sm h3{ font-size:1.15rem; margin-bottom:.5rem; }
+        .cap-card.cap-sm h3{ font-size:1.15rem; margin-bottom:.5rem;color: ; }
         .cap-card.cap-sm p{ font-size:.96rem; }
 
         /* ── hero ── */
@@ -786,7 +787,7 @@ main{
         .hero-h1 span:nth-child(5){ animation-delay:.9s; }
 
         /* improved hierarchy: dark primary + green only on key words */
-        .t-dark   { color: var(--color-primary); }
+        .t-dark   { color: var(--color-thirdy); }
         .t-accent { color: var(--color-accent); }
         .t-white { color: var(--color-bg-base); }
 
